@@ -81,6 +81,8 @@ if [[ -n "${ROLLOUT_DATA_DIR}" ]]; then
 fi
 
 mkdir -p "${RUN_DIR}"
+RAY_TMPDIR="${RAY_TMPDIR:-${PWD}/.ray_tmp}"
+export RAY_TMPDIR
 mkdir -p "${RAY_TMPDIR}"
 if [[ -n "${ROLLOUT_DATA_DIR}" ]]; then
   mkdir -p "${ROLLOUT_DATA_DIR}"

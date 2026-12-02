@@ -17,6 +17,7 @@ from utils.metrics_utils import (  # noqa: E402
     compute_gt_match,
     get_number_of_nodes,
     graph_penalties_from_open_lines,
+    parse_available_lines,
     parse_open_lines_full_xml,
     parse_open_lines_xml,
     prep_csv,

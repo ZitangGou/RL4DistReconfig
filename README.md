@@ -29,7 +29,8 @@ https://verl.readthedocs.io
 
 Network configuration datasets originate from
 [grid-datasets](https://github.com/panaschristou/grid-datasets).
-Download the CSV files and place them under `Dataset/`.
+Place `samples_33bus.csv`, `samples_69bus.csv`, and `samples_84bus.csv` under
+`Dataset/Unprocessed/`. Build the full XML CSV below to generate the test split.
 
 Preprocessed Parquet datasets are provided under `Dataset/verl/`:
 
@@ -60,37 +61,45 @@ bash RL/verl/prepare_verl_data.sh
 ### Step 1: Supervised Fine-Tuning
 
 ```bash
-bash SFT/train_llama_ce.sh           # standard CE loss
-bash SFT/train_llama_custom.sh       # custom graph-penalty loss
+bash SFT/train_llama_ce.sh
 ```
 
-Override `DATA_PATH`, `MODEL_ID`, `RUN_NAME`, `CUDA_VISIBLE_DEVICES` as needed.
+This trains the three-epoch Schema SFT warm start used in Table II. For the
+LLM4DistReconfig prior-method custom-loss comparison, run
+`bash SFT/train_llama_custom.sh` separately.
 
-### Step 2: Merge LoRA Adapter
+### Step 2: Merge the Schema SFT adapter
 
 ```bash
-BASE_MODEL=../models/meta-llama/Llama-3.1-8B-Instruct \
-ADAPTER_PATH=runs/llama31_8b_instruct/<run_name>/checkpoint-* \
-OUTPUT_DIR=runs/llama31_8b_instruct/merged/<merged_name> \
 bash SFT/merge_adapter.sh
 ```
 
-### Step 3: Reinforcement Learning with veRL-GRPO
+The default input is the final adapter from Step 1. Both GRPO runs below
+start from its merged model.
+
+### Step 3: Train the two GRPO variants
 
 ```bash
-bash RL/verl/train_verl_grpo.sh
+USE_KL_LOSS=False RUN_NAME=grpo_full_xml_no_kl bash RL/verl/train_verl_grpo.sh
+USE_KL_LOSS=True RUN_NAME=grpo_full_xml_with_kl bash RL/verl/train_verl_grpo.sh
 ```
 
-All parameters are overridable via environment variables. See the script
-for the complete list.
-
----
+The default is GRPO without KL. The separate run directories keep both variants'
+checkpoints and configurations.
 
 ## Evaluation
 
+After generating the full XML CSV from the raw data above, evaluate the merged
+Schema SFT model on all 17,520 test examples across the three networks:
+
 ```bash
-bash Eval/eval_xml_lora.sh
+OUTPUT_XML_FORMAT=full_xml SPLIT=test NUM_SAMPLES=-1 bash Eval/eval_xml_lora.sh
 ```
+
+For each GRPO variant, use the same command with `BASE_MODEL` set to its
+exported model, or set `BASE_MODEL` to the merged SFT model and `ADAPTER_PATH`
+to the corresponding exported LoRA adapter. Set a separate `OUTPUT_DIR` and
+`ADAPTER_NAME` for each run. Validity is reported over parsed examples.
 
 ---
 

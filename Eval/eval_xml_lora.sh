@@ -3,20 +3,20 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-# Evaluate XML-only Open Lines outputs with vLLM.
+# Evaluate full XML outputs with vLLM.
 # Defaults target the Llama-3.1-8B-Instruct XML SFT merged checkpoint.
 # Override DATA_PATH/BASE_MODEL/ADAPTER_PATH/OUTPUT_DIR/etc. as needed.
 
-DATA_PATH="${DATA_PATH:-Dataset/Processed_xml/train_33_69_84_nodes_open_lines_xml.csv}"
-BASE_MODEL="${BASE_MODEL:-runs/llama31_8b_instruct/merged/sft_xml_open_lines_ep1__on__train_33_69_84_nodes/checkpoint-100}"
+DATA_PATH="${DATA_PATH:-Dataset/Processed_xml/train_33_69_84_nodes_full_xml.csv}"
+BASE_MODEL="${BASE_MODEL:-runs/llama31_8b_instruct/merged/sft_full_xml_ce_ep3__on__train_33_69_84_nodes_final}"
 ADAPTER_PATH="${ADAPTER_PATH:-}"
-ADAPTER_NAME="${ADAPTER_NAME:-llama31_8b_instruct_sft_xml_open_lines_merged}"
-OUTPUT_DIR="${OUTPUT_DIR:-outputs/llama31_8b_instruct_sft_xml_open_lines__on__train_33_69_84_nodes_test}"
+ADAPTER_NAME="${ADAPTER_NAME:-llama31_8b_instruct_sft_full_xml_merged}"
+OUTPUT_DIR="${OUTPUT_DIR:-outputs/llama31_8b_instruct_sft_full_xml__on__train_33_69_84_nodes_test}"
 SPLIT="${SPLIT:-test}"
 PROMPT_FORMAT="${PROMPT_FORMAT:-llama3_chat}"
-OUTPUT_XML_FORMAT="${OUTPUT_XML_FORMAT:-open_lines}"
-NUM_SAMPLES="${NUM_SAMPLES:-1000}"
-MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-256}"
+OUTPUT_XML_FORMAT="${OUTPUT_XML_FORMAT:-full_xml}"
+NUM_SAMPLES="${NUM_SAMPLES:--1}"
+MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-1200}"
 TEMPERATURE="${TEMPERATURE:-0.0}"
 TOP_P="${TOP_P:-1.0}"
 REPETITION_PENALTY="${REPETITION_PENALTY:-1.05}"

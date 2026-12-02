@@ -6,8 +6,8 @@ cd "$(dirname "$0")/../.."
 # Prepare model-agnostic veRL parquet data.  Usage:
 #   bash RL/verl/prepare_verl_data.sh
 
-DATA_PATH="${DATA_PATH:-Dataset/Processed/train_33_69_84_nodes.csv}"
-VERL_DATA_DIR="${VERL_DATA_DIR:-Dataset/verl/train_33_69_84_nodes}"
+DATA_PATH="${DATA_PATH:-Dataset/Processed_xml/train_33_69_84_nodes_full_xml.csv}"
+VERL_DATA_DIR="${VERL_DATA_DIR:-Dataset/verl/train_33_69_84_nodes_full_xml}"
 MAX_TRAIN_SAMPLES="${MAX_TRAIN_SAMPLES:-0}"
 MAX_VAL_SAMPLES="${MAX_VAL_SAMPLES:-0}"
 

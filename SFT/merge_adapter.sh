@@ -9,13 +9,13 @@ cd "$(dirname "$0")/.."
 #
 # Override defaults with environment variables, for example:
 #   BASE_MODEL="${LLAMA31_INSTRUCT_MODEL}" \
-#   ADAPTER_PATH=/mnt/disk2/gzt/RL4DistReconfig/runs/llama31_8b_instruct/sft_ce_ep3/checkpoint-1095 \
+#   ADAPTER_PATH=runs/llama31_8b_instruct/sft_full_xml_ce_ep3__on__train_33_69_84_nodes/final_adapter \
 #   OUTPUT_DIR=runs/llama31_8b_instruct/merged/sft_ce_v1 \
 #   bash SFT/merge_adapter.sh
 
 BASE_MODEL="${BASE_MODEL:-${LLAMA31_INSTRUCT_MODEL:-../models/meta-llama/Llama-3.1-8B-Instruct}}"
-ADAPTER_PATH="${ADAPTER_PATH:-runs/llama31_8b_instruct/sft_ce_ep3/checkpoint-1095}"
-OUTPUT_DIR="${OUTPUT_DIR:-runs/llama31_8b_instruct/merged/sft_ce_ep3_1}"
+ADAPTER_PATH="${ADAPTER_PATH:-runs/llama31_8b_instruct/sft_full_xml_ce_ep3__on__train_33_69_84_nodes/final_adapter}"
+OUTPUT_DIR="${OUTPUT_DIR:-runs/llama31_8b_instruct/merged/sft_full_xml_ce_ep3__on__train_33_69_84_nodes_final}"
 DTYPE="${DTYPE:-bfloat16}"
 DEVICE_MAP="${DEVICE_MAP:-auto}"
 MAX_SHARD_SIZE="${MAX_SHARD_SIZE:-5GB}"

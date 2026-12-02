@@ -126,7 +126,6 @@ RL/reward.py          Core reward implementation
 SFT/                  Supervised fine-tuning and LoRA merging
 Eval/                 vLLM-based evaluation
 utils/                Shared utilities (parsing, metrics, model loading)
-tests/                CPU unit and smoke tests
 LICENSE               Apache License 2.0
 ```
 

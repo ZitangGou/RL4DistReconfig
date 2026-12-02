@@ -9,8 +9,8 @@ cd "$(dirname "$0")/../.."
 #
 # Prepare parquet data separately with:
 #   python RL/verl/prepare_verl_data.py \
-#     --data_path Dataset/Processed/train_33_69_84_nodes.csv \
-#     --output_dir Dataset/verl/train_33_69_84_nodes
+#     --data_path Dataset/Processed_xml/train_33_69_84_nodes_full_xml.csv \
+#     --output_dir Dataset/verl/train_33_69_84_nodes_full_xml
 #
 # Or set PREPARE_DATA=1 to regenerate parquet before training.
 #
@@ -31,10 +31,10 @@ RUN_NAME="${RUN_NAME:-grpo_fullxml_nokl_norm_uniform_lr5e-6_g8_genbs32_mb1_steps
 RUN_DIR="${OUTPUT_ROOT}/${RUN_NAME}"
 
 TRAIN_BATCH_SIZE="${TRAIN_BATCH_SIZE:-16}"
-GEN_BATCH_SIZE="${GEN_BATCH_SIZE:-${TRAIN_BATCH_SIZE}}"
+GEN_BATCH_SIZE="${GEN_BATCH_SIZE:-32}"
 VAL_BATCH_SIZE="${VAL_BATCH_SIZE:-128}"
 PPO_MINI_BATCH_SIZE="${PPO_MINI_BATCH_SIZE:-16}"
-PPO_MICRO_BATCH_SIZE_PER_GPU="${PPO_MICRO_BATCH_SIZE_PER_GPU:-2}"
+PPO_MICRO_BATCH_SIZE_PER_GPU="${PPO_MICRO_BATCH_SIZE_PER_GPU:-1}"
 NUM_GENERATIONS="${NUM_GENERATIONS:-8}"
 TOTAL_EPOCHS="${TOTAL_EPOCHS:-1}"
 MAX_STEPS="${MAX_STEPS:-300}"
@@ -49,7 +49,7 @@ MAX_MODEL_LEN=$((MAX_PROMPT_LENGTH + MAX_RESPONSE_LENGTH))
 GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-True}"
 LORA_RANK="${LORA_RANK:-8}"
 LORA_ALPHA="${LORA_ALPHA:-16}"
-LEARNING_RATE="${LEARNING_RATE:-3e-5}"
+LEARNING_RATE="${LEARNING_RATE:-5e-6}"
 USE_KL_LOSS="${USE_KL_LOSS:-False}"
 KL_LOSS_COEF="${KL_LOSS_COEF:-0.001}"
 CLIP_RATIO="${CLIP_RATIO:-0.2}"
@@ -61,6 +61,8 @@ TOP_P="${TOP_P:-0.95}"
 VLLM_GPU_MEMORY_UTILIZATION="${VLLM_GPU_MEMORY_UTILIZATION:-0.6}"
 LOGGER="${LOGGER:-[console,wandb]}"
 REWARD_FUNCTION_NAME="${REWARD_FUNCTION_NAME:-compute_score_full_xml_uniform}"
+REWARD_NORMALIZE_PENALTIES="${REWARD_NORMALIZE_PENALTIES:-true}"
+export REWARD_NORMALIZE_PENALTIES
 FILTER_GROUPS_ENABLE="${FILTER_GROUPS_ENABLE:-False}"
 FILTER_GROUPS_METRIC="${FILTER_GROUPS_METRIC:-seq_final_reward}"
 MAX_NUM_GEN_BATCHES="${MAX_NUM_GEN_BATCHES:-10}"
@@ -135,6 +137,7 @@ cat > "${RUN_DIR}/run_config.json" <<EOF
   "clip_ratio_high": "${CLIP_RATIO_HIGH}",
   "clip_ratio_c": "${CLIP_RATIO_C}",
   "reward_function_name": "${REWARD_FUNCTION_NAME}",
+  "reward_normalize_penalties": "${REWARD_NORMALIZE_PENALTIES}",
   "filter_groups_enable": "${FILTER_GROUPS_ENABLE}",
   "filter_groups_metric": "${FILTER_GROUPS_METRIC}",
   "max_num_gen_batches": "${MAX_NUM_GEN_BATCHES}",

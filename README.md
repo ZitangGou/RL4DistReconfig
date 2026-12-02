@@ -28,11 +28,25 @@ https://verl.readthedocs.io
 ## Datasets
 
 Network configuration datasets originate from
-[grid-datasets](https://github.com/panaschristou/grid-datasets).
-Place `samples_33bus.csv`, `samples_69bus.csv`, and `samples_84bus.csv` under
-`Dataset/Unprocessed/`. Build the full XML CSV below to generate the test split.
+[grid-datasets](https://github.com/panaschristou/grid-datasets), with raw
+simulation CSVs hosted on Hugging Face at
+[panaschristou/power-system-grid-reconfiguration-unprocessed](https://huggingface.co/datasets/panaschristou/power-system-grid-reconfiguration-unprocessed).
+Download `samples_33bus.csv`, `samples_69bus.csv`, and `samples_84bus.csv` into
+`Dataset/Unprocessed/`:
 
-Preprocessed Parquet datasets are provided under `Dataset/verl/`:
+```bash
+huggingface-cli download panaschristou/power-system-grid-reconfiguration-unprocessed \
+  samples_33bus.csv samples_69bus.csv samples_84bus.csv \
+  --repo-type dataset --local-dir Dataset/Unprocessed
+```
+
+Preprocessed Parquet files (`Dataset/verl/train_33_69_84_nodes_full_xml/{train,validation}.parquet`,
+17,520 rows each) are already included in this repository for RL training.
+Building `Dataset/Processed_xml/train_33_69_84_nodes_full_xml.csv` (52,560 rows:
+17,520 train / 17,520 validation / 17,520 test) from `Dataset/Unprocessed/`
+provides the SFT training split and full 17,520-sample test split.
+
+Included veRL Parquet splits under `Dataset/verl/`:
 
 | Dataset | Description |
 |---------|-------------|
@@ -112,4 +126,31 @@ RL/reward.py          Core reward implementation
 SFT/                  Supervised fine-tuning and LoRA merging
 Eval/                 vLLM-based evaluation
 utils/                Shared utilities (parsing, metrics, model loading)
+tests/                CPU unit and smoke tests
+LICENSE               Apache License 2.0
 ```
+
+---
+
+## Citation
+
+If you find this repository helpful in your research, please cite:
+
+```bibtex
+@inproceedings{gou2026rl4distreconfig,
+  title={Reinforcement Learning for LLM-based Distribution Network Reconfiguration with Verifiable Structural Rewards},
+  author={Gou, Zitang and Zhao, Zhen and Zhao, Bochao and Li, Qiaoqiao and Bai, Lei},
+  booktitle={2026 IEEE Conference on Energy Internet and Energy System Integration (EI2)},
+  year={2026}
+}
+```
+
+---
+
+## License & Acknowledgments
+
+This repository is released under the [Apache-2.0 License](LICENSE).
+It builds upon
+[LLM4DistReconfig](https://github.com/panaschristou/LLM4DistReconfig) (Apache-2.0),
+[grid-datasets](https://github.com/panaschristou/grid-datasets), and
+[veRL](https://github.com/volcengine/verl) (Apache-2.0).

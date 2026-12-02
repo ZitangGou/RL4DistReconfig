@@ -1,3 +1,4 @@
+import os
 import sys
 import tempfile
 import unittest
@@ -32,7 +33,13 @@ class TestEI2Smoke(unittest.TestCase):
 
     def test_uniform_reward(self):
         extra = {"raw_prompt": PROMPT}
-        self.assertLess(compute_score_full_xml_uniform("", INVALID_EDGE, ANSWER, extra), 0)
+        with patch.dict(os.environ, {"REWARD_NORMALIZE_PENALTIES": "false"}):
+            raw_score = compute_score_full_xml_uniform("", INVALID_EDGE, ANSWER, extra)
+        with patch.dict(os.environ, {"REWARD_NORMALIZE_PENALTIES": "true"}):
+            norm_score = compute_score_full_xml_uniform("", INVALID_EDGE, ANSWER, extra)
+        self.assertLess(raw_score, 0)
+        self.assertLess(norm_score, 0)
+        self.assertGreater(norm_score, raw_score)
         self.assertGreater(compute_score_full_xml_uniform("", ANSWER, ANSWER, extra), 0)
 
     def test_evaluation_counts(self):
